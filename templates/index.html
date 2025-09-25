@@ -18,47 +18,26 @@
 <body>
     <main class="container">
         <header class="header-section text-center" data-aos="fade-in">
-            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Bicaranta Logo" class="logo">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Bicaranta Logo" class="logo-main">
             <p class="subtitle">Asah keterampilan berbicaramu!</p>
         </header>
 
         <div class="row justify-content-center">
-            <!-- Tingkat Dasar -->
-            <div class="col-md-8 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="100">
-                <a href="{{ url_for('materi') }}" class="level-card">
-                    <div class="card-content">
-                        <div class="card-icon"><i class="bi bi-mic"></i></div>
+            {% for level_id, level_data in levels.items() %}
+            <div class="col-md-8 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="{{ 100 * loop.index }}">
+                <a href="{{ url_for('materi', level_name=level_id) }}" class="level-card">
+                    <div class="card-body-content">
+                        <div class="card-icon">
+                            <i class="bi {{ level_data.icon_class }}"></i>
+                        </div>
                         <div class="text-content">
-                            <h5 class="card-title">Tingkat Dasar</h5>
-                            <p class="card-text">Dasar-dasar percakapan sehari-hari.</p>
+                            <h5 class="card-title">{{ level_data.title }}</h5>
+                            <p class="card-text">{{ level_data.description }}</p>
                         </div>
                     </div>
                 </a>
             </div>
-            <!-- Tingkat Menengah -->
-            <div class="col-md-8 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="200">
-                <a href="{{ url_for('materi') }}" class="level-card">
-                    <div class="card-content">
-                        <div class="card-icon"><i class="bi bi-graph-up-arrow"></i></div>
-                        <div class="text-content">
-                            <h5 class="card-title">Tingkat Menengah</h5>
-                            <p class="card-text">Tingkatkan kelancaran dan kepercayaan diri.</p>
-                        </div>
-                    </div>
-                </a>
-            </div>
-            <!-- Tingkat Lanjut -->
-            <div class="col-md-8 col-lg-4 mb-4" data-aos-fade-up="300">
-                <a href="{{ url_for('materi') }}" class="level-card">
-                    <div class="card-content">
-                        <div class="card-icon"><i class="bi bi-people-fill"></i></div>
-                        <div class="text-content">
-                            <h5 class="card-title">Tingkat Lanjut</h5>
-                            <p class="card-text">Asah kemampuan berbicara di depan umum.</p>
-                        </div>
-                    </div>
-                </a>
-            </div>
+            {% endfor %}
         </div>
     </main>
 
