@@ -32,6 +32,59 @@ def get_materials():
                         "prompt": "Mari praktikkan teknik pernapasan 4-7-8 untuk menenangkan diri. Tarik napas selama 4 detik, tahan selama 7 detik, dan hembuskan perlahan selama 8 detik. Ulangi 5 kali.",
                         "action_url": "#"
                     }
+                },
+                {
+                    "type": "text",
+                    "title": "Materi 4: Bahasa Tubuh yang Efektif",
+                    "content": {
+                        "body": "Bahasa tubuh Anda berbicara lebih keras daripada kata-kata. Jaga kontak mata, gunakan gestur tangan yang terbuka, dan hindari menyilangkan tangan. Senyum tulus juga dapat membuat audiens lebih reseptif.",
+                        "iframe_url": ""
+                    }
+                },
+                {
+                    "type": "video",
+                    "title": "Materi 5: Teknik Vokal Dasar",
+                    "content": {
+                        "url": "videos/dasar/dummy.mp4",
+                        "description": "Video ini akan memandu Anda melalui latihan artikulasi, intonasi, dan volume agar suara Anda terdengar jelas dan menarik."
+                    }
+                },
+                {
+                    "type": "multivideo",
+                    "title": "Materi 6: Membedah Struktur Pidato",
+                    "content": {
+                        "videos": [
+                            {
+                                "url": "videos/dasar/dummy.mp4",
+                                "description": "Bagian 1: Pembukaan yang Menarik Perhatian. Pelajari cara membuka pidato yang langsung memikat audiens Anda."
+                            },
+                            {
+                                "url": "videos/dasar/dummy.mp4",
+                                "description": "Bagian 2: Menyusun Isi Pidato yang Logis. Pastikan pesan utama Anda tersampaikan dengan jelas dan terstruktur."
+                            },
+                            {
+                                "url": "videos/dasar/dummy.mp4",
+                                "description": "Bagian 3: Penutupan yang Berkesan. Akhiri pidato Anda dengan cara yang membuat audiens terus mengingat pesan Anda."
+                            }
+                        ],
+                        "main_description": "Sebuah pidato yang hebat memiliki struktur yang kokoh. Seri video ini akan membedah setiap bagiannya."
+                    }
+                },
+                {
+                    "type": "text",
+                    "title": "Materi 7: Mengenal Audiens Anda",
+                    "content": {
+                        "body": "Sebelum berbicara, luangkan waktu untuk memahami siapa audiens Anda. Apa yang mereka ketahui? Apa yang ingin mereka dengar? Menyesuaikan pesan Anda dengan audiens adalah kunci untuk menjadi pembicara yang efektif.",
+                        "iframe_url": ""
+                    }
+                },
+                {
+                    "type": "exercise",
+                    "title": "Materi 8: Latihan Kontak Mata",
+                    "content": {
+                        "prompt": "Ajak seorang teman atau berlatih di depan cermin. Cobalah untuk mempertahankan kontak mata selama 5-10 detik setiap kali. Tujuannya adalah terlihat alami dan terhubung, bukan menatap.",
+                        "action_url": "#"
+                    }
                 }
             ]
         },

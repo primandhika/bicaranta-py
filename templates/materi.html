@@ -1,3 +1,4 @@
+<!-- Gemini's Final Fix -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -37,15 +38,15 @@
             <!-- Dynamic Tab Content -->
             <div class="tab-content" id="materiTabContent">
                 {% for material in level.materials %}
-                <div class="tab-pane fade {% if loop.first %}show active{% endif %}" id="step{{ loop.index }}-content" role="tabpanel" aria-labelledby="step{{ loop.index }}-tab">
+                {% set material_loop = loop %}{# Explicitly save the outer loop context #}
+                <div class="tab-pane fade {% if loop.first %}show active{% endif %}" id="step{{ material_loop.index }}-content" role="tabpanel" aria-labelledby="step{{ material_loop.index }}-tab">
                     <div class="card shadow-sm material-card">
                         <div class="card-header bg-light-teal text-dark-teal"><strong>{{ material.title }}</strong></div>
                         <div class="card-body">
                             {% if material.type == 'video' %}
                                 <div class="text-center">
                                     <p>{{ material.content.description }}</p>
-                                    <!-- Button to trigger the video modal -->
-                                    <button type="button" class="btn btn-primary video-play-btn" data-bs-toggle="modal" data-bs-target="#videoModal{{ loop.index }}" data-video-url="{{ url_for('static', filename=material.content.url) }}">
+                                    <button type="button" class="btn btn-primary video-play-btn" data-bs-toggle="modal" data-bs-target="#videoModal{{ material_loop.index }}" data-video-url="{{ url_for('static', filename=material.content.url) }}">
                                         <i class="bi bi-play-circle-fill"></i> Tonton Video
                                     </button>
                                 </div>
@@ -64,6 +65,16 @@
                                         <i class="bi bi-pencil-square"></i> Mulai Latihan
                                     </a>
                                 </div>
+                            {% elif material.type == 'multivideo' %}
+                                <p class="card-text">{{ material.content.main_description }}</p>
+                                <div class="list-group">
+                                    {% for video in material.content.videos %}
+                                    {# Use the saved outer loop context 'material_loop' here #}
+                                    <button type="button" class="list-group-item list-group-item-action video-play-btn" data-bs-toggle="modal" data-bs-target="#videoModal{{ material_loop.index }}_{{ loop.index }}" data-video-url="{{ url_for('static', filename=video.url) }}">
+                                        <i class="bi bi-play-circle"></i> {{ video.description }}
+                                    </button>
+                                    {% endfor %}
+                                </div>
                             {% endif %}
                         </div>
                     </div>
@@ -76,32 +87,39 @@
 
     <!-- Video Modals -->
     {% for material in level.materials %}
-    {% if material.type == 'video' %}
-    <div class="modal fade" id="videoModal{{ loop.index }}" tabindex="-1" aria-labelledby="videoModalLabel{{ loop.index }}" aria-hidden="true">
-        <div class="modal-dialog modal-fullscreen">
-            <div class="modal-content video-player-modal">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="videoModalLabel{{ loop.index }}">{{ material.title }}</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <video class="fullscreen-video" controls playsinline>
-                        <!-- The source will be set by JavaScript -->
-                    </video>
-                    <div class="video-actions">
-                        <button class="btn btn-outline-light"><i class="bi bi-hand-thumbs-up"></i> Suka</button>
-                        <button class="btn btn-outline-light"><i class="bi bi-hand-thumbs-down"></i> Tidak Suka</button>
-                    </div>
-                    <div class="video-comments">
-                        <h6>Komentar</h6>
-                        <p class="text-muted small">Fitur komentar akan segera hadir.</p>
-                        <!-- Comment form and list will go here -->
+        {% set material_loop = loop %} {# Explicitly save the outer loop context #}
+        {% if material.type == 'video' %}
+            <div class="modal fade video-player-modal" id="videoModal{{ material_loop.index }}" tabindex="-1" aria-labelledby="videoModalLabel{{ material_loop.index }}" aria-hidden="true">
+                <div class="modal-dialog modal-fullscreen">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="videoModalLabel{{ material_loop.index }}">{{ material.title }}</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <video class="fullscreen-video" controls playsinline></video>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
-    {% endif %}
+        {% elif material.type == 'multivideo' %}
+            {% for video in material.content.videos %}
+            {# Use the saved outer loop context 'material_loop' here #}
+            <div class="modal fade video-player-modal" id="videoModal{{ material_loop.index }}_{{ loop.index }}" tabindex="-1" aria-labelledby="videoModalLabel{{ material_loop.index }}_{{ loop.index }}" aria-hidden="true">
+                <div class="modal-dialog modal-fullscreen">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="videoModalLabel{{ material_loop.index }}_{{ loop.index }}">{{ material.title }} - Part {{ loop.index }}</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <video class="fullscreen-video" controls playsinline></video>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% endif %}
     {% endfor %}
 
     <footer class="footer-section">
